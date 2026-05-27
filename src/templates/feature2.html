@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature 2 - Afternoon Hunt</title>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .feature-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .feature-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            box-shadow: var(--glass-shadow);
+            width: 100%;
+            max-width: 600px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp var(--transition-smooth);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #a855f7, #ec4899);
+        }
+        .search-pulse-container {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+            animation: radar 2s infinite;
+        }
+        .search-pulse-container svg {
+            width: 36px;
+            height: 36px;
+            stroke: currentColor;
+        }
+        .feature-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .feature-task-text {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .feature-task-text::before, .feature-task-text::after {
+            content: '🔍';
+        }
+        .jobs-list {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2.5rem;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .job-card {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .job-card:last-child {
+            border-bottom: none;
+        }
+        .job-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .job-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+        .job-company {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .job-time-badge {
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 0.35rem 0.75rem;
+            border-radius: 30px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--secondary);
+        }
+        .back-btn-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+        @keyframes radar {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="feature-container">
+        <div class="feature-card">
+            <!-- Icon -->
+            <div class="search-pulse-container">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h1 class="feature-title">下午任務排程</h1>
+            <div class="feature-task-text">要找下午上班的公司</div>
+
+            <!-- Job listings matching afternoon hours -->
+            <div class="jobs-list">
+                <div class="job-card">
+                    <div class="job-info">
+                        <span class="job-title">Senior Python Back-End Engineer</span>
+                        <span class="job-company">Aether Tech Solutions Co.</span>
+                    </div>
+                    <span class="job-time-badge">13:00 - 21:00</span>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <span class="job-title">Full-Stack Cloud Architect</span>
+                        <span class="job-company">Nexus Digital Corp.</span>
+                    </div>
+                    <span class="job-time-badge">14:00 - 22:00</span>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <span class="job-title">Visual UI/UX Designer</span>
+                        <span class="job-company">Studio Glassmorphic Labs</span>
+                    </div>
+                    <span class="job-time-badge">Flexible Shift</span>
+                </div>
+            </div>
+
+            <!-- Return button -->
+            <div class="back-btn-wrapper">
+                <a href="/" class="btn-secondary">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; margin-right:8px; display:inline-block; vertical-align:middle;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    返回控制面板
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
